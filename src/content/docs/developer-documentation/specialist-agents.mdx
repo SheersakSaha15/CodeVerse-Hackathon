@@ -1,0 +1,24 @@
+---
+title: "Specialist Agents"
+description: "Overview of VisionAgent, DesktopContextAgent, ResearchAgent, and the deferred status of CodingAgent."
+section: "developer-documentation"
+order: 40
+status: "implemented"
+version: "Windows • M3.5"
+---
+
+N.O.V.A's M3.5 backend coordinates domain-focused specialist agents sequentially under `MasterOrchestrator`.
+
+## Active Specialist Agents
+
+| Agent | Responsibility | Status |
+| :--- | :--- | :--- |
+| `VisionAgent` | Analyzes user-authorized screen captures using the local vision pipeline (`Qwen3-VL 8B`) | **Implemented** (CPU-heavy without dGPU) |
+| `DesktopContextAgent` | Inspects active window context, Windows OCR, and UI Automation signals | **Implemented** |
+| `ResearchAgent` | Handles information gathering and supported external/research lookups | **Implemented** |
+| `CodingAgent` | Dedicated code-generation/workspace specialist | **Deferred** — not active in M3.5 |
+
+## Execution Guarantees
+
+- **Partial-Result Handling:** If an upstream step produces partial output or warnings, downstream synthesis surfaces those warnings transparently instead of hiding them.
+- **Request-Scoped Cancellation:** In-flight specialist steps respect user cancellation scoped to the active request.

@@ -1,20 +1,22 @@
 ---
 title: "Testing"
-description: "Verification approach across N.O.V.A milestones, including pending independent verification for M2.1 and M2.2."
+description: "M3.5 Vitest verification snapshot (407 tests across 36 files) and remaining packaged GUI acceptance checks."
 section: "developer-documentation"
-order: 41
+order: 44
 status: "implemented"
-version: "Windows"
+version: "Windows • Vitest"
 ---
 
-N.O.V.A distinguishes explicitly between **implementation completion**, **runtime testing**, and **independent verification / manual acceptance**.
+N.O.V.A separates **automated backend unit/integration testing** from **packaged Windows GUI acceptance** and **installer validation**.
 
-## Current Milestone Verification Matrix
+## M3.5 Backend Verification Snapshot
 
-- **M1 (Intelligence Abstraction & ModelManager):** Approved.
-- **M2 (Perception Foundation):** Implemented.
-- **M2.1 (Live Screen Viewing):** Implementation completed; independent verification and manual acceptance pending.
-- **M2.2 (Qwen3-VL 8B Vision Intelligence):** Implementation completed; security corrections, independent verification, and actual local-model runtime testing pending.
+- **Framework:** Vitest
+- **Latest reported M3.5 snapshot:** **407 passing tests across 36 test files** covering intelligence abstraction, perception/vision pipelines, validated task planning, sequential specialist agents, `ResponseSynthesizer`, `ChatService` integration, conversation persistence, deterministic fallback, and request-scoped cancellation.
+
+<Callout type="info" title="What the M3.5 snapshot does and does not prove">
+The 407-test snapshot verifies the completed **M0–M3.5 backend**. It is **not** a claim that the new M3.6 N.O.V.A frontend or M4 packaged Windows installer has completed full GUI acceptance testing and public release validation.
+</Callout>
 
 ## Website QA Checks
 

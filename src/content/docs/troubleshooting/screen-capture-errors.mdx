@@ -4,11 +4,11 @@ description: "Troubleshooting Windows screen capture, OCR, and UI Automation per
 section: "troubleshooting"
 order: 28
 status: "implemented"
-version: "Windows • M2 / M2.1"
+version: "Windows • M2–M3.5"
 ---
 
-If desktop perception (M2) or live screen viewing (M2.1 preview) fails to capture window context:
+If desktop perception (`DesktopContextAgent` / `VisionAgent`) fails to capture window context:
 
 1. **Confirm Target Window State:** Minimized or protected system windows may restrict Windows OCR or UI Automation inspection.
-2. **Focus the Intended Window:** Active window awareness reads the currently focused desktop window when capture is initiated.
-3. **Preview Caveat:** Remember that **M2.1 Live Screen Viewing** is still awaiting independent verification and manual acceptance.
+2. **Focus the Intended Window:** Active window awareness reads the currently focused desktop window when user-authorized capture is initiated.
+3. **Packaged GUI Caveat:** Packaged Windows GUI acceptance testing remains pending under M4 alongside M3.6 frontend integration.

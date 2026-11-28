@@ -99,6 +99,7 @@ export default function PrivacyPage() {
           <ul className="mt-3 space-y-1.5 text-sm text-slate-300">
             <li>• Web search queries</li>
             <li>• Weather lookups</li>
+            <li>• MCP external tool servers (when configured)</li>
             <li>• Gmail integration</li>
           </ul>
           <p className="mt-3 text-sm leading-relaxed text-amber-200/90">
@@ -143,26 +144,30 @@ export default function PrivacyPage() {
           <div className="flex items-center gap-2.5">
             <ShieldAlert className="h-5 w-5 text-rose-400" aria-hidden="true" />
             <h2 className="text-xl font-semibold text-white">
-              6. Behaviors Pending Independent Verification
+              6. Current Verification &amp; Release Scope
             </h2>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-slate-300">
-            In accordance with N.O.V.A&apos;s current development milestone status:
+            In accordance with N.O.V.A&apos;s verified engineering milestones:
           </p>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-300">
             <li className="flex items-start gap-2">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
               <span>
-                <strong className="text-white">M2.1 Live Screen Viewing:</strong> Implementation is
-                complete, but independent verification and manual acceptance are still pending.
+                <strong className="text-white">M0–M3.5 Backend Completed:</strong> Intelligence
+                abstraction, desktop perception, validated task planning, sequential specialist
+                agents, <code>ResponseSynthesizer</code>, <code>ChatService</code> integration,
+                conversation persistence, and request-scoped cancellation are verified across{" "}
+                <strong>407 tests in 36 files</strong> (Vitest).
               </span>
             </li>
             <li className="flex items-start gap-2">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
               <span>
-                <strong className="text-white">M2.2 Qwen3-VL 8B Vision Intelligence:</strong>{" "}
-                Implementation is complete, but security corrections, independent verification, and
-                local-model runtime testing are still pending.
+                <strong className="text-white">Packaged GUI &amp; M3.6/M4 Pending:</strong> Packaged
+                Windows GUI acceptance testing, M3.6 frontend/onboarding, and M4 installer validation
+                remain pending prior to public release. <code>CodingAgent</code> is currently
+                deferred, and <code>Qwen3-VL 8B</code> is computationally expensive on CPU.
               </span>
             </li>
           </ul>

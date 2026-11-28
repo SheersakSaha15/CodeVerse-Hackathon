@@ -1,28 +1,28 @@
 ---
 title: "First Launch"
-description: "What to expect when opening N.O.V.A for the first time on Windows."
+description: "What to expect when launching N.O.V.A on Windows, including current prototype prerequisites and upcoming M3.6 onboarding."
 section: "getting-started"
 order: 4
 status: "stable"
-version: "Windows • M1–M2.2"
+version: "Windows • M3.5 / M3.6"
 ---
 
-When you open N.O.V.A for the first time, the Electron desktop application initializes its local configuration, renderer UI, and connection checks for local services.
+When launching N.O.V.A on Windows, the Electron application initializes local configuration, renderer UI, and connection checks for local services.
 
 ## Pre-launch Checklist
 
-Before starting your first conversation, make sure:
+Before starting your first orchestrated or conversational session, verify:
 
-1. **Ollama is installed and running** on your Windows machine.
-2. **At least one local model is pulled** (the default text model is `qwen3.5:4b`).
-3. **Microphone access** is allowed in Windows Privacy settings if you plan to use local `faster-whisper` voice input.
+1. **Ollama is installed and running** locally on Windows.
+2. **Required models are pulled:** `qwen3.5:4b` for text interaction and `qwen3-vl:8b` for vision functionality.
+3. **Orchestration is enabled** in application settings if testing `MasterOrchestrator` specialist workflows.
+4. **Microphone access** is allowed in Windows Privacy settings if using `faster-whisper` voice input.
 
-<Callout type="tip" title="Models are not bundled">
-If you launch N.O.V.A before pulling any models in Ollama, N.O.V.A will not be able to run local text inference until Ollama is started and `qwen3.5:4b` (or another compatible model) is installed.
+<Callout type="info" title="Guided Onboarding Coming in M3.6">
+First-launch user registration, guided Ollama onboarding, and the floating 3D widget experience are part of Milestone **M3.6**, ahead of **M4** public installer validation.
 </Callout>
 
-## Verifying Initial Startup
+## Next Steps
 
-1. Launch **N.O.V.A** from the Start Menu (if installed via `N.O.V.A-Setup.exe`) or by running `N.O.V.A-Portable.exe`.
-2. Open the Model Manager or Settings view to confirm N.O.V.A detects your running local Ollama daemon.
-3. Continue to [Connecting Ollama](/docs/getting-started/connecting-ollama).
+- [Connecting Ollama](/docs/getting-started/connecting-ollama)
+- [Installing local models](/docs/getting-started/installing-local-models)

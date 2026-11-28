@@ -1,40 +1,30 @@
 ---
 title: "Project Architecture"
-description: "High-level architecture of the N.O.V.A Windows desktop application and its separation from the public website."
+description: "High-level architecture of N.O.V.A's M3.5 orchestration backend and its separation from the public website."
 section: "developer-documentation"
 order: 31
 status: "implemented"
-version: "Windows • Electron"
+version: "Windows • M0–M3.5"
 ---
 
-N.O.V.A is organized around a modular desktop architecture on **Windows**, while its public product and documentation website is maintained independently as a separate Next.js repository.
+N.O.V.A is organized around a modular Windows Electron desktop architecture connecting local model inference, desktop perception, specialist-agent orchestration, and response synthesis — while its public product and documentation website is maintained independently as a separate Next.js repository.
 
-## High-Level Request Pipelines
+## M3.5 End-to-End Execution Pipeline
 
-### Text Inference Flow
 ```text
-User Input
+01 — INPUT
+User message + optional user-authorized screen capture + desktop context
     ↓
-N.O.V.A Intelligence Layer
+02 — PROCESS
+Intent Classification → Validated Task Planning → Sequential Specialist Agents
+(VisionAgent, DesktopContextAgent, ResearchAgent) → ResponseSynthesizer
     ↓
-Model Manager
-    ↓
-Local Ollama Model
+03 — OUTPUT
+Coherent assistant reply + warnings + explicit execution status + ChatService persistence
 ```
 
-### Visual & Perception Flow (M2 + M2.1/M2.2 Preview)
-```text
-Desktop Capture
-    ↓
-Perception Engine
-    ↓
-OCR / UI Automation
-    ↓
-Vision Model
-    ↓
-N.O.V.A Response
-```
+## Core Architectural Principles
 
-## Repository Independence
-
-The public website must **not** import Electron desktop dependencies or bundle binaries from `release/`. Distribution artifacts are served exclusively via external release hosting such as GitHub Releases.
+- **Deterministic Fallback:** Preserves deterministic fallback behavior and never reports task completion when an agent fails or remains deferred (`CodingAgent` is deferred).
+- **Request-Scoped Cancellation:** Supports cancelling in-flight orchestrated requests cleanly.
+- **Repository Independence:** The public website never bundles desktop Electron dependencies or `release/` binaries. Distribution artifacts are served exclusively via external release hosting after M4 validation.

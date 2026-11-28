@@ -1,0 +1,16 @@
+---
+title: "ResponseSynthesizer and ChatService"
+description: "How ResponseSynthesizer merges specialist outputs and integrates with ChatService persistence in M3.5."
+section: "developer-documentation"
+order: 41
+status: "implemented"
+version: "Windows • M3.5"
+---
+
+Milestone **M3.5** connects the orchestration backend directly to N.O.V.A's chat layer through `ResponseSynthesizer` and `ChatService`.
+
+## Responsibilities
+
+- **`ResponseSynthesizer`:** Combines outputs from executed specialist agents (`VisionAgent`, `DesktopContextAgent`, `ResearchAgent`) into a single coherent user-facing response along with relevant warnings and explicit execution status.
+- **`ChatService` Integration:** Routes chat requests through `MasterOrchestrator` when orchestration is enabled in settings, preserves deterministic fallback behavior, and persists conversation history locally.
+- **Transparent Status Reporting:** Ensures failed or deferred steps are reported honestly rather than masked as completed work.

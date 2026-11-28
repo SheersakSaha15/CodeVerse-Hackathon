@@ -26,7 +26,7 @@ function SidebarContent({ groups, searchIndex, onNavigate }: DocsSidebarProps) {
       <DocsSearch items={searchIndex} />
 
       <div className="rounded-xl border border-slate-800/90 bg-slate-900/50 px-3 py-2 text-[11px] text-slate-400">
-        <span className="font-medium text-slate-200">Target:</span> Windows Desktop (M1–M2.2)
+        <span className="font-medium text-slate-200">Target:</span> Windows Desktop (M0–M3.5)
       </div>
 
       <nav aria-label="Documentation sections" className="space-y-5">

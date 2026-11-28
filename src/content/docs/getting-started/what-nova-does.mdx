@@ -1,37 +1,36 @@
 ---
 title: "What N.O.V.A Does"
-description: "An accurate summary of N.O.V.A's currently implemented capabilities versus preview and planned features."
+description: "An accurate summary of N.O.V.A's completed M0–M3.5 backend capabilities, M3.6 frontend transition, and planned M4–M7 roadmap."
 section: "getting-started"
 order: 2
 status: "implemented"
-version: "Windows • M1–M2.2"
+version: "Windows • M0–M3.5"
 ---
 
-N.O.V.A is designed to bridge local language models with Windows desktop context so you can converse via text or voice while keeping core inference on your own hardware.
+N.O.V.A bridges local language models, desktop perception, and multi-agent orchestration so you can interact via text or voice while retaining visibility and control over what runs.
 
-## Currently Implemented Capabilities
+## Completed Backend Capabilities (M0–M3.5)
 
-### 1. Local AI Conversations (M1 — Approved)
+### 1. Local Intelligence & Model Routing
 - Connects to a local **Ollama** instance through N.O.V.A's Intelligence Abstraction and `ModelManager`.
-- Supports model selection, routing, and local text conversations (default model: `qwen3.5:4b`).
+- Routes text interactions (`qwen3.5:4b`) and visual analysis (`qwen3-vl:8b`) locally.
 
-### 2. Local Voice Interaction (Implemented)
-- **Speech-to-text:** Transcribes spoken input locally using `faster-whisper`.
-- **Text-to-speech:** Synthesizes spoken responses locally using Piper TTS.
+### 2. Desktop Intelligence & Vision
+- **User-authorized screen capture:** Triggered explicitly by the user and held in volatile memory.
+- **Windows OCR & UI Automation:** Extracts visible text and structured interface context from desktop applications.
+- **Vision pipeline:** Analyzes authorized captures via `Qwen3-VL 8B` (note: computationally expensive on CPU without a dedicated GPU).
 
-### 3. Desktop Perception Foundation (M2 — Implemented)
-- **Active window awareness:** Identifies the active Windows application context.
-- **Windows OCR:** Extracts visible text on screen using Windows OCR capabilities.
-- **UI Automation context:** Inspects structured UI elements exposed by Windows UI Automation.
-- **Screen change detection:** Detects visual changes across user-initiated captures.
+### 3. Specialist-Agent Orchestration & Chat Integration (M3.5)
+- **Intent classification & validated planning:** `MasterOrchestrator` creates validated execution plans for supported requests.
+- **Sequential specialist agents:** Coordinates `VisionAgent`, `DesktopContextAgent`, and `ResearchAgent` with partial-result handling and request-scoped cancellation (`CodingAgent` is deferred).
+- **Response synthesis & persistence:** `ResponseSynthesizer` produces a coherent reply with explicit warnings and execution status, integrated into `ChatService` with conversation persistence and deterministic fallback.
 
-## Experimental / Preview Capabilities
+### 4. Local Voice Foundation
+- Integrates `faster-whisper` speech recognition and Piper TTS speech synthesis as part of the project foundation. Composer-level STT UX is planned under **M3.6**.
 
-<Callout type="preview" title="Pending Verification (M2.1 and M2.2)">
-- **Live Screen Viewing (M2.1):** Implemented, pending independent verification and manual acceptance.
-- **Vision Intelligence with `qwen3-vl:8b` (M2.2):** Implemented, pending security corrections, independent verification, and actual local-model runtime testing.
-</Callout>
+## Upcoming Milestones (M3.6–M7)
 
-## Planned Future Capabilities (Not Yet Available)
-
-Autonomous multi-step task execution, specialist agent coordination, MCP tool execution, persistent contextual memory, and controlled computer use belong to **M3 through M8** and are **not** available in current builds.
+- **M3.6:** N.O.V.A frontend refresh, supplied 3D widget, full desktop rebranding, composer-level STT, first-launch registration, and Ollama onboarding.
+- **M4:** Packaged GUI acceptance testing, installer validation, and public website distribution.
+- **M5:** Advanced voice evaluation.
+- **M6–M7:** Contextual memory and controlled computer use.

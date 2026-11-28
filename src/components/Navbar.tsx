@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
   BookOpen,
+  Compass,
   Download,
   Hash,
   Menu,
@@ -59,11 +60,14 @@ export function Navbar() {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
+  const isGettingStarted = pathname.startsWith("/docs/getting-started");
+  const isDocsActive = (pathname === "/docs" || pathname.startsWith("/docs/")) && !isGettingStarted;
+
   return (
     <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-[#07090f]/85 backdrop-blur-md">
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8"
       >
         <Link
           href="/"
@@ -74,7 +78,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop navigation: visually separates Home-page sections from standalone pages */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
           {/* Group 1: Single-page sections on / */}
           <div
             aria-label="Home page sections"
@@ -104,17 +108,26 @@ export function Navbar() {
             })}
           </div>
 
-          <span
-            className="h-5 w-px bg-slate-800"
-            aria-hidden="true"
-          />
+          <span className="h-5 w-px bg-slate-800" aria-hidden="true" />
 
           {/* Group 2: Dedicated multi-page routes */}
           <div aria-label="Separate application pages" className="inline-flex items-center gap-2">
             <Link
+              href="/docs/getting-started/introduction-to-nova"
+              className={`hidden items-center gap-1.5 rounded-xl border px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 lg:inline-flex ${
+                isGettingStarted
+                  ? "border-sky-500/50 bg-sky-500/15 text-sky-200"
+                  : "border-slate-800 bg-slate-900/50 text-slate-200 hover:border-slate-700 hover:bg-slate-800/80 hover:text-white"
+              }`}
+            >
+              <Compass className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+              <span>Getting Started</span>
+            </Link>
+
+            <Link
               href="/docs"
               className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                isRouteActive("/docs")
+                isDocsActive
                   ? "border-sky-500/50 bg-sky-500/15 text-sky-200"
                   : "border-slate-800 bg-slate-900/50 text-slate-200 hover:border-slate-700 hover:bg-slate-800/80 hover:text-white"
               }`}
@@ -216,10 +229,23 @@ export function Navbar() {
               </div>
               <div className="flex flex-col gap-1.5">
                 <Link
+                  href="/docs/getting-started/introduction-to-nova"
+                  onClick={() => setMobileOpen(false)}
+                  className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors ${
+                    isGettingStarted
+                      ? "border-sky-500/50 bg-sky-500/15 text-sky-200"
+                      : "border-slate-800 bg-slate-900/50 text-slate-200 hover:bg-slate-800"
+                  }`}
+                >
+                  <Compass className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                  <span>Getting Started</span>
+                </Link>
+
+                <Link
                   href="/docs"
                   onClick={() => setMobileOpen(false)}
                   className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors ${
-                    isRouteActive("/docs")
+                    isDocsActive
                       ? "border-sky-500/50 bg-sky-500/15 text-sky-200"
                       : "border-slate-800 bg-slate-900/50 text-slate-200 hover:bg-slate-800"
                   }`}

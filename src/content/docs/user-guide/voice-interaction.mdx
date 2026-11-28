@@ -1,24 +1,18 @@
 ---
 title: "Voice Interaction"
-description: "Using local speech recognition (faster-whisper) and local text-to-speech (Piper TTS) in N.O.V.A."
+description: "Using local speech recognition (faster-whisper) and local text-to-speech (Piper TTS), plus upcoming M3.6 and M5 milestones."
 section: "user-guide"
 order: 10
 status: "implemented"
 version: "Windows • faster-whisper + Piper TTS"
 ---
 
-N.O.V.A includes a local voice runtime architecture so you can speak to the assistant and hear responses without relying on cloud speech APIs.
+N.O.V.A includes a local voice foundation combining **faster-whisper** (speech-to-text) and **Piper TTS** (text-to-speech) inside its Electron desktop architecture.
 
-## Voice Components
+## Current Foundation vs. Upcoming Milestones
 
-- **Speech Recognition (STT):** `faster-whisper` transcribes your microphone audio locally on Windows.
-- **Speech Synthesis (TTS):** **Piper TTS** converts N.O.V.A's text replies into spoken audio locally.
-
-## Using Voice in N.O.V.A
-
-1. Confirm your Windows microphone is connected and microphone permissions are granted in Windows Settings.
-2. Ensure the voice runtime is initialized without errors.
-3. Trigger voice input in N.O.V.A, speak your prompt, and wait for transcription before the prompt is routed to Ollama.
-4. Enable TTS playback if you want N.O.V.A to speak responses aloud via Piper TTS.
+- **Implemented Foundation:** `faster-whisper` local speech recognition and Piper TTS speech synthesis engines are integrated into the desktop runtime foundation.
+- **M3.6 (Next):** Composer-level speech-to-text experience integrated directly into the updated N.O.V.A frontend.
+- **M5 (Planned):** Advanced voice evaluation, latency tuning, and expanded conversational voice workflows.
 
 If microphone capture or audio playback fails, see [Voice runtime errors](/docs/troubleshooting/voice-runtime-errors).

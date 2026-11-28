@@ -15,5 +15,5 @@ Instead of hardcoding direct HTTP calls to a single model inside React component
 
 1. Normalizes prompt and context payloads from text, voice, and perception layers.
 2. Delegates provider resolution and model selection to `ModelManager`.
-3. Routes execution to local **Ollama** models (`qwen3.5:4b`, and preview `qwen3-vl:8b`).
-4. Prepares a clean boundary for upcoming **M3 Master Orchestrator** and **M4 Specialist Agents** milestones.
+3. Routes execution to local **Ollama** models (`qwen3.5:4b` and `qwen3-vl:8b`).
+4. Supplies the underlying model routing layer consumed by **M3.5 `MasterOrchestrator`** and specialist agents (`VisionAgent`, `DesktopContextAgent`, `ResearchAgent`).

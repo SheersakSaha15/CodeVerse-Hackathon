@@ -1,17 +1,18 @@
 ---
 title: "Settings"
-description: "Configuring model selection, voice runtime, perception options, and optional external integrations in N.O.V.A."
+description: "Configuring orchestration, model selection, voice runtime, perception options, and optional external integrations in N.O.V.A."
 section: "user-guide"
 order: 15
 status: "implemented"
-version: "Windows • M1–M2.2"
+version: "Windows • M0–M3.5"
 ---
 
-N.O.V.A settings allow you to tailor local model routing, voice interaction, perception behavior, and optional external service integrations.
+N.O.V.A settings allow you to control orchestration, local model routing, voice interaction, perception behavior, and optional external integrations.
 
 ## Configuration Areas
 
-- **Model Settings:** Select your local Ollama text model (default `qwen3.5:4b`) and preview vision model (`qwen3-vl:8b`).
-- **Voice Settings:** Configure local `faster-whisper` microphone input and Piper TTS voice output.
-- **Perception & Privacy Controls:** Control user-initiated screen capture and perception behavior.
-- **External Integrations:** Enable or disable optional integrations (such as web search, weather, and Gmail). Remember that external integrations transmit data outside your device when used.
+- **Orchestration Toggle:** Enable or disable `MasterOrchestrator` specialist-agent routing in application settings.
+- **Model Settings:** Select your local Ollama text model (`qwen3.5:4b`) and vision model (`qwen3-vl:8b`).
+- **Voice Settings:** Configure local `faster-whisper` speech recognition and Piper TTS speech output.
+- **Perception & Privacy Controls:** Trigger user-authorized screen capture and control perception behavior.
+- **External Integrations:** Enable or configure optional external integrations (such as MCP servers, web search, weather, and Gmail). External integrations transmit data outside your device when used.

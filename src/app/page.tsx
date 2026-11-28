@@ -4,9 +4,11 @@ import {
   ArrowDown,
   ArrowRight,
   BookOpen,
+  CheckCircle2,
   Cpu,
   Download,
   Eye,
+  FlaskConical,
   Globe,
   Lock,
   Mic,
@@ -32,103 +34,121 @@ interface FeatureItem {
 
 const FEATURES: FeatureItem[] = [
   {
-    title: "Local AI Intelligence",
-    status: "approved",
-    statusLabel: "M1 Approved",
-    description:
-      "Runs conversations and model routing locally through Ollama via N.O.V.A's intelligence abstraction and ModelManager.",
-    bullets: [
-      "Ollama-based local inference (qwen3.5:4b default)",
-      "Unified model selection and routing layer",
-      "Local text conversations without cloud model lock-in",
-    ],
-    icon: Cpu,
-    accent: "text-emerald-400 bg-emerald-500/10 border-emerald-500/25",
-    docHref: "/docs/user-guide/ai-model-management",
-  },
-  {
-    title: "Voice Interaction",
+    title: "Desktop Intelligence & Vision",
     status: "implemented",
-    statusLabel: "Implemented",
+    statusLabel: "M2–M2.2 Implemented",
     description:
-      "Dedicated local voice runtime pipeline separating speech recognition from local speech synthesis.",
+      "Understands user-authorized desktop context using Windows screen capture, OCR, UI Automation, and local vision models.",
     bullets: [
-      "Local speech-to-text via faster-whisper",
-      "Local text-to-speech synthesis via Piper TTS",
-      "Modular voice runtime architecture",
+      "User-authorized screen capture (kept in memory)",
+      "Windows OCR text extraction & UI Automation context",
+      "Qwen3-VL 8B local vision pipeline (CPU-heavy without dGPU)",
     ],
-    icon: Mic,
+    icon: Eye,
     accent: "text-sky-400 bg-sky-500/10 border-sky-500/25",
-    docHref: "/docs/user-guide/voice-interaction",
-  },
-  {
-    title: "Desktop Perception",
-    status: "implemented",
-    statusLabel: "M2 Implemented",
-    description:
-      "Captures desktop context on Windows so N.O.V.A can understand what you are looking at before responding.",
-    bullets: [
-      "Active window awareness",
-      "Windows OCR text extraction",
-      "UI Automation context & screen change detection",
-    ],
-    icon: Monitor,
-    accent: "text-blue-400 bg-blue-500/10 border-blue-500/25",
     docHref: "/docs/user-guide/screen-perception",
   },
   {
-    title: "Visual Understanding",
-    status: "preview",
-    statusLabel: "M2.1 / M2.2 Preview",
+    title: "Intelligent Agent Orchestration",
+    status: "implemented",
+    statusLabel: "M3.5 Implemented",
     description:
-      "Screenshot analysis and live screen viewing powered by Qwen3-VL 8B through Ollama.",
+      "MasterOrchestrator classifies intent, builds validated plans, and executes specialist agents sequentially with deterministic fallback.",
     bullets: [
-      "Qwen3-VL 8B multimodal vision support",
-      "User-initiated screenshot analysis",
-      "Pending security fixes, verification & runtime testing",
+      "Validated task planning & sequential specialist execution",
+      "VisionAgent, DesktopContextAgent & ResearchAgent",
+      "Transparent partial-result handling (CodingAgent deferred)",
     ],
-    icon: Eye,
-    accent: "text-amber-400 bg-amber-500/10 border-amber-500/25",
-    docHref: "/docs/user-guide/vision-analysis",
+    icon: Workflow,
+    accent: "text-emerald-400 bg-emerald-500/10 border-emerald-500/25",
+    docHref: "/docs/developer-documentation/master-orchestrator-and-planning",
+  },
+  {
+    title: "Response Synthesis & Chat",
+    status: "implemented",
+    statusLabel: "M3.5 Implemented",
+    description:
+      "Connects multi-agent orchestration directly to ChatService with transparent status reporting and conversation persistence.",
+    bullets: [
+      "ResponseSynthesizer merges outputs with explicit warnings",
+      "ChatService integration & conversation persistence",
+      "Request-scoped cancellation and honest failure states",
+    ],
+    icon: Cpu,
+    accent: "text-blue-400 bg-blue-500/10 border-blue-500/25",
+    docHref: "/docs/developer-documentation/response-synthesizer-and-chat-service",
+  },
+  {
+    title: "Local AI & Voice Foundation",
+    status: "approved",
+    statusLabel: "Foundation + M3.6 Next",
+    description:
+      "Local Ollama model routing paired with faster-whisper speech recognition and Piper text-to-speech inside an Electron architecture.",
+    bullets: [
+      "Ollama local inference (qwen3.5:4b default text model)",
+      "faster-whisper STT & Piper TTS voice runtime foundation",
+      "Composer-level STT & Ollama onboarding arriving in M3.6",
+    ],
+    icon: Mic,
+    accent: "text-violet-400 bg-violet-500/10 border-violet-500/25",
+    docHref: "/docs/user-guide/voice-interaction",
   },
 ];
 
-const ROADMAP_ITEMS = [
+const ROADMAP_ITEMS: Array<{
+  milestone: string;
+  title: string;
+  status: StatusKind;
+  statusLabel: string;
+  description: string;
+}> = [
   {
-    milestone: "M3",
-    title: "Master Orchestrator",
+    milestone: "M0–M3.5",
+    title: "Backend, Perception & Orchestration",
+    status: "approved",
+    statusLabel: "Completed (Backend)",
     description:
-      "Top-level planning and coordination layer for decomposing complex multi-step user requests.",
+      "Intelligence abstraction, desktop perception & vision, MasterOrchestrator, specialist agents, ResponseSynthesizer, ChatService integration, and 407 passing backend tests across 36 files.",
+  },
+  {
+    milestone: "M3.6",
+    title: "N.O.V.A Frontend & Onboarding",
+    status: "planned",
+    statusLabel: "Next / In Progress",
+    description:
+      "Dedicated N.O.V.A desktop UI, 3D floating widget, full desktop rebranding, composer-level speech-to-text, first-launch registration, and guided Ollama onboarding.",
   },
   {
     milestone: "M4",
-    title: "Specialist Agents",
+    title: "Installer Validation & Distribution",
+    status: "planned",
+    statusLabel: "Planned",
     description:
-      "Domain-focused sub-agents coordinated by the orchestrator for specialized workflows.",
+      "Packaged Windows GUI acceptance testing, installer verification (N.O.V.A-Setup.exe & N.O.V.A-Portable.exe), and public website release distribution.",
   },
   {
     milestone: "M5",
-    title: "Tool System & MCP",
+    title: "Advanced Voice Evaluation",
+    status: "planned",
+    statusLabel: "Planned",
     description:
-      "Structured tool registry and Model Context Protocol (MCP) support with explicit permissions.",
+      "End-to-end voice interaction tuning, latency evaluation, and conversational speech workflows.",
   },
   {
     milestone: "M6",
     title: "Contextual Memory",
+    status: "planned",
+    statusLabel: "Planned",
     description:
-      "Persistent, user-inspectable contextual memory across sessions and tasks.",
+      "Structured, user-inspectable long-term memory across desktop sessions and tasks.",
   },
   {
     milestone: "M7",
     title: "Controlled Computer Use",
+    status: "planned",
+    statusLabel: "Planned",
     description:
-      "Permission-gated desktop interaction and UI action execution with user oversight.",
-  },
-  {
-    milestone: "M8",
-    title: "Advanced Workflows",
-    description:
-      "Repeatable, multi-step automated desktop workflows built on verified M3–M7 primitives.",
+      "Permission-gated desktop interaction and multi-step execution with explicit human approval.",
   },
 ];
 
@@ -137,7 +157,7 @@ export default function HomePage() {
     <div className="relative">
       {/* HERO SECTION */}
       <section className="nova-hero-glow nova-grid-bg relative border-b border-slate-800/80">
-        <div className="mx-auto max-w-7xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-24 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 pt-14 pb-20 sm:px-6 sm:pt-20 sm:pb-24 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <div className="mx-auto mb-5 flex flex-col items-center">
               <div
@@ -152,10 +172,10 @@ export default function HomePage() {
             </div>
 
             <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-slate-800 bg-slate-900/80 px-3.5 py-1.5 text-xs text-slate-300">
-              <span className="h-2 w-2 rounded-full bg-sky-400" aria-hidden="true" />
+              <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
               <span>Windows Desktop (Electron + React + TypeScript)</span>
               <span className="text-slate-600" aria-hidden="true">•</span>
-              <span className="text-sky-300">M1–M2 Core • M2.1/M2.2 Preview</span>
+              <span className="text-sky-300">M0–M3.5 Backend Complete • M3.6 UI Next</span>
             </div>
 
             <h1 className="mt-6 bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl lg:text-6xl">
@@ -164,8 +184,8 @@ export default function HomePage() {
 
             <p className="mt-6 text-base leading-relaxed text-slate-300 sm:text-lg">
               N.O.V.A (Neural Orchestration and Virtual Assistant) is a local-first AI desktop
-              assistant designed to understand your context, work with local intelligence and
-              evolve into a powerful agentic workspace.
+              assistant that brings conversational intelligence, user-authorized desktop perception,
+              and specialist-agent orchestration into one transparent Windows environment.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
@@ -193,8 +213,8 @@ export default function HomePage() {
               >
                 Ollama
               </Link>{" "}
-              (not bundled in the Windows installer). Autonomous multi-step execution is planned for
-              M3–M8 and not yet active.
+              (not bundled in the Windows installer). Public installer distribution is scheduled for
+              M4 following M3.6 frontend integration.
             </p>
           </div>
 
@@ -210,14 +230,14 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-wider text-sky-400 uppercase">
-              Current Capabilities
+              Capabilities &amp; Architecture
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Built on local intelligence and Windows perception
+              From local perception to orchestrated execution
             </h2>
             <p className="mt-3 text-base text-slate-400">
-              Every capability below is labeled by its actual verification status. Experimental
-              vision and live-viewing modules are clearly separated from verified core features.
+              Every capability is labeled with its verified M0–M3.5 engineering status, separating
+              completed backend orchestration from upcoming M3.6 UI and M4 release work.
             </p>
           </div>
 
@@ -284,45 +304,51 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-wider text-sky-400 uppercase">
-              Architecture Flow
+              How It Works (M3.5 Pipeline)
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              How N.O.V.A processes requests
+              Transparent Input &rarr; Process &rarr; Output execution
             </h2>
             <p className="mt-3 text-base text-slate-400">
-              N.O.V.A routes text interactions through its ModelManager and Ollama, while visual
-              queries pair Windows perception primitives with local vision inference.
+              Instead of guessing from raw chat alone, N.O.V.A routes supported requests through a
+              validated orchestration pipeline with explicit fallback and execution status.
             </p>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            {/* Flow 1: Text & Intelligence */}
+            {/* Flow 1: M3.5 Orchestration Pipeline */}
             <div className="rounded-2xl border border-slate-800 bg-[#0b101b] p-6">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-lg font-semibold text-white">Local Conversation Flow</h3>
-                <StatusBadge status="approved" customLabel="M1 Core" />
+                <h3 className="text-lg font-semibold text-white">
+                  Orchestrated Execution Pipeline
+                </h3>
+                <StatusBadge status="implemented" customLabel="M3.5 Complete" />
               </div>
               <p className="mt-1.5 text-sm text-slate-400">
-                Standard text and voice-transcribed queries handled locally via Ollama.
+                End-to-end backend lifecycle integrated with ChatService.
               </p>
 
               <ol className="mt-6 space-y-3">
                 {[
                   {
-                    step: "User Input",
-                    detail: "Typed prompt or local faster-whisper speech transcription",
+                    step: "01 — Input",
+                    detail:
+                      "User message + optional user-authorized screen capture + active desktop context",
                   },
                   {
-                    step: "N.O.V.A Intelligence Layer",
-                    detail: "Normalizes prompt context and active conversation state",
+                    step: "02 — Intent & Validated Planning",
+                    detail:
+                      "Classifies intent and generates a validated execution plan in MasterOrchestrator",
                   },
                   {
-                    step: "Model Manager",
-                    detail: "Selects configured local provider and model route",
+                    step: "03 — Sequential Specialist Agents",
+                    detail:
+                      "Coordinates VisionAgent, DesktopContextAgent, and ResearchAgent with cancellation support",
                   },
                   {
-                    step: "Local Ollama Model",
-                    detail: "Generates response locally (default: qwen3.5:4b)",
+                    step: "04 — ResponseSynthesizer & Output",
+                    detail:
+                      "Returns coherent answer, warnings, explicit execution status, and persisted history",
                   },
                 ].map((node, idx, arr) => (
                   <li key={node.step} className="flex flex-col items-stretch">
@@ -340,52 +366,54 @@ export default function HomePage() {
               </ol>
             </div>
 
-            {/* Flow 2: Visual & Perception */}
-            <div className="rounded-2xl border border-slate-800 bg-[#0b101b] p-6">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="text-lg font-semibold text-white">Visual &amp; Perception Flow</h3>
-                <StatusBadge status="preview" customLabel="M2 + M2.1/M2.2 Preview" />
-              </div>
-              <p className="mt-1.5 text-sm text-slate-400">
-                User-initiated capture grounded with Windows OCR, UI Automation, and vision.
-              </p>
+            {/* Flow 2: Visual Perception & Engineering Evidence */}
+            <div className="flex flex-col justify-between gap-6">
+              <div className="rounded-2xl border border-slate-800 bg-[#0b101b] p-6">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-lg font-semibold text-white">
+                    Perception &amp; Vision Pipeline
+                  </h3>
+                  <StatusBadge status="implemented" customLabel="M2–M2.2" />
+                </div>
+                <p className="mt-1.5 text-sm text-slate-400">
+                  User-initiated desktop capture grounded with Windows-native APIs and local vision.
+                </p>
 
-              <ol className="mt-6 space-y-3">
-                {[
-                  {
-                    step: "Desktop Capture",
-                    detail: "User-initiated screen capture kept in memory (not saved as files)",
-                  },
-                  {
-                    step: "Perception Engine",
-                    detail: "Detects active window context and screen state changes",
-                  },
-                  {
-                    step: "OCR / UI Automation",
-                    detail: "Extracts structured Windows UI tree and visible text",
-                  },
-                  {
-                    step: "Vision Model",
-                    detail: "Routes visual context to qwen3-vl:8b via Ollama (Preview)",
-                  },
-                  {
-                    step: "N.O.V.A Response",
-                    detail: "Delivers grounded text or Piper TTS spoken response",
-                  },
-                ].map((node, idx, arr) => (
-                  <li key={node.step} className="flex flex-col items-stretch">
-                    <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-2.5">
-                      <div className="text-sm font-semibold text-white">{node.step}</div>
-                      <div className="mt-0.5 text-xs text-slate-400">{node.detail}</div>
-                    </div>
-                    {idx < arr.length - 1 && (
-                      <div className="flex justify-center py-1 text-amber-400/70" aria-hidden="true">
-                        <ArrowDown className="h-4 w-4" />
-                      </div>
-                    )}
-                  </li>
-                ))}
-              </ol>
+                <div className="mt-5 space-y-2.5 text-xs text-slate-300">
+                  <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-2.5">
+                    <strong className="text-white">Desktop Capture:</strong> Triggered explicitly by
+                    the user and kept in volatile memory.
+                  </div>
+                  <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-2.5">
+                    <strong className="text-white">OCR &amp; UI Automation:</strong> Extracts text
+                    and structured Windows control context.
+                  </div>
+                  <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-2.5">
+                    <strong className="text-white">Qwen3-VL 8B / VisionAgent:</strong> Analyzes
+                    visual context via local Ollama (CPU-intensive without a dedicated GPU).
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.04] p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <FlaskConical className="h-5 w-5 text-emerald-400" aria-hidden="true" />
+                    <h3 className="text-base font-semibold text-white">
+                      M3.5 Engineering Verification Snapshot
+                    </h3>
+                  </div>
+                  <span className="font-mono text-xs font-semibold text-emerald-300">
+                    407 tests / 36 files
+                  </span>
+                </div>
+                <p className="mt-2.5 text-xs leading-relaxed text-slate-300">
+                  The completed M3.5 backend is verified by <strong>407 automated tests across 36
+                  files</strong> (Vitest), including deterministic fallback and partial-result
+                  handling. This reflects backend verification—packaged GUI acceptance (M4) and
+                  M3.6 frontend integration remain ahead.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -403,8 +431,8 @@ export default function HomePage() {
                 Local-first does not mean hiding external connections
               </h2>
               <p className="mt-3 text-base text-slate-400">
-                Core AI inference and perception run locally on your Windows machine, while optional
-                integrations communicate with external services.
+                Core AI inference and desktop perception run locally on Windows, while optional
+                integrations communicate externally when configured and invoked.
               </p>
             </div>
             <Link
@@ -424,7 +452,7 @@ export default function HomePage() {
               <h3 className="mt-4 text-lg font-semibold text-white">Local Model Inference</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-400">
                 Core text and vision prompts are processed by your locally running Ollama service (
-                <code>qwen3.5:4b</code> and <code>qwen3-vl:8b</code> preview).
+                <code>qwen3.5:4b</code> and <code>qwen3-vl:8b</code>).
               </p>
             </div>
 
@@ -432,10 +460,10 @@ export default function HomePage() {
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-sky-500/25 bg-sky-500/10 text-sky-400">
                 <Monitor className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-white">Local Desktop Perception</h3>
+              <h3 className="mt-4 text-lg font-semibold text-white">User-Authorized Perception</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                Screen capture is user-initiated and designed to stay in volatile memory rather than
-                being written to disk as persistent screenshot files.
+                Screen capture is explicitly initiated by the user and stays in volatile memory
+                rather than being persisted to disk as screenshot files.
               </p>
             </div>
 
@@ -444,41 +472,40 @@ export default function HomePage() {
                 <Globe className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mt-4 text-lg font-semibold text-white">
-                External Service Integrations
+                External Integrations &amp; Honest Status
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                N.O.V.A includes integrations such as web search, weather, and Gmail that communicate
-                with external services. The application is{" "}
-                <strong className="text-slate-200">not</strong> completely offline when these are
-                enabled or invoked.
+                Integrations including web search, weather, MCP, and Gmail communicate externally
+                when enabled. N.O.V.A is <strong className="text-slate-200">not</strong> completely
+                offline when those are used.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* FUTURE ROADMAP SECTION */}
+      {/* ROADMAP SECTION */}
       <section id="roadmap" className="border-b border-slate-800/80 bg-[#090d16] py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-wider text-violet-400 uppercase">
-                Future Roadmap (M3–M8)
+                Development Roadmap (M0–M7)
               </p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Planned agentic capabilities
+                Completed M3.5 backend, building toward public release
               </h2>
               <p className="mt-3 text-base text-slate-400">
-                These milestones represent upcoming engineering phases. They are{" "}
-                <strong className="text-slate-200">planned, not implemented</strong> in current
-                desktop builds.
+                With M0–M3.5 orchestration complete on the backend, current engineering focuses on{" "}
+                <strong className="text-slate-200">M3.6</strong> desktop UI &amp; onboarding and{" "}
+                <strong className="text-slate-200">M4</strong> installer validation.
               </p>
             </div>
             <Link
               href="/docs/roadmap-and-releases/current-development-status"
               className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-800"
             >
-              <Workflow className="h-4 w-4 text-violet-400" aria-hidden="true" />
+              <CheckCircle2 className="h-4 w-4 text-emerald-400" aria-hidden="true" />
               <span>View Full Milestone Matrix</span>
             </Link>
           </div>
@@ -490,10 +517,10 @@ export default function HomePage() {
                 className="rounded-2xl border border-slate-800/90 bg-[#0b101b] p-5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-violet-300">
+                  <span className="font-mono text-xs font-semibold text-sky-300">
                     {item.milestone}
                   </span>
-                  <StatusBadge status="planned" />
+                  <StatusBadge status={item.status} customLabel={item.statusLabel} />
                 </div>
                 <h3 className="mt-3 text-base font-semibold text-white">{item.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
@@ -516,8 +543,8 @@ export default function HomePage() {
               Get started with N.O.V.A on Windows
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
-              Check release availability, install Ollama alongside local models, and explore the
-              architecture and troubleshooting guides.
+              Review M4 release availability, install Ollama alongside local models, and explore the
+              orchestration architecture and troubleshooting guides.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link

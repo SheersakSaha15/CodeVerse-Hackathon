@@ -1,14 +1,14 @@
 ---
 title: "Vision Model Unavailable"
-description: "Why qwen3-vl:8b vision analysis may be unavailable or fail in preview builds."
+description: "Why qwen3-vl:8b vision analysis may fail or time out on CPU-constrained systems."
 section: "troubleshooting"
 order: 29
-status: "preview"
-version: "Windows • M2.2 Preview"
+status: "implemented"
+version: "Windows • M2.2 / M3.5"
 ---
 
-<Callout type="preview" title="M2.2 Vision Intelligence Status">
-`qwen3-vl:8b` integration is in **preview**. Security corrections, independent verification, and actual local-model runtime testing are still pending.
+<Callout type="info" title="Qwen3-VL 8B Resource Requirements">
+`Qwen3-VL 8B` is computationally expensive on CPU and can time out during multi-agent vision runs without sufficient RAM/VRAM or a dedicated GPU. Packaged GUI acceptance remains pending under M4.
 </Callout>
 
 ## Checklist

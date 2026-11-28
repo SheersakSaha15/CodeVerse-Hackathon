@@ -1,21 +1,21 @@
 ---
 title: "Perception Architecture"
-description: "Architecture of M2 Perception Foundation, M2.1 Live Screen Viewing, and M2.2 Vision integration."
+description: "Architecture of N.O.V.A's desktop perception and vision pipeline feeding VisionAgent and DesktopContextAgent."
 section: "developer-documentation"
 order: 39
 status: "implemented"
-version: "Windows • M2 / M2.1 / M2.2"
+version: "Windows • M2–M3.5"
 ---
 
-N.O.V.A's perception pipeline captures and structures Windows desktop context before passing relevant signals to the Intelligence Layer.
+N.O.V.A's perception pipeline captures and structures Windows desktop context before passing signals to `DesktopContextAgent`, `VisionAgent`, and `MasterOrchestrator`.
 
 ## Perception Layers
 
-1. **Desktop Capture (User-Initiated):** Acquires frame data in volatile memory without writing persistent screenshot files to disk.
-2. **M2 Perception Foundation (Implemented):**
+1. **Desktop Capture (User-Authorized):** Acquires frame data in volatile memory without writing persistent screenshot files to disk.
+2. **M2–M2.2 Perception & Vision Pipeline (Completed Backend):**
    - Active window awareness
    - Windows OCR text extraction
    - Windows UI Automation context inspection
    - Screen change detection
-3. **M2.1 Live Screen Viewing (Preview):** Implementation complete; awaiting independent verification and manual acceptance.
-4. **M2.2 Vision Intelligence (Preview):** Routes visual captures through `qwen3-vl:8b` via Ollama; awaiting security corrections, independent verification, and runtime testing.
+   - Vision analysis via `Qwen3-VL 8B` on local Ollama (CPU-intensive without a dedicated GPU)
+3. **M3.5 Specialist Integration:** `DesktopContextAgent` and `VisionAgent` consume perception outputs sequentially inside `MasterOrchestrator` with partial-result handling and request-scoped cancellation.

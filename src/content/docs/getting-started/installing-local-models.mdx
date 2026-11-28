@@ -45,13 +45,13 @@ ollama pull qwen3.5:4b
 
 Wait for the manifest and model layers to finish downloading and verifying.
 
-## 5. Installing the Vision Model (`qwen3-vl:8b`) — Preview
+## 5. Installing the Vision Model (`qwen3-vl:8b`)
 
-<Callout type="preview" title="Qwen3-VL Setup Is in Preview">
-`qwen3-vl:8b` support (Milestone M2.2) is currently in **preview**. Implementation is complete in the desktop codebase, but security corrections, independent verification, and actual local-model runtime testing are still pending by the desktop development team.
+<Callout type="info" title="Qwen3-VL 8B Hardware & Acceptance Note">
+`qwen3-vl:8b` powers N.O.V.A's desktop vision pipeline and `VisionAgent`. Note that `Qwen3-VL 8B` is **computationally expensive on CPU** (dedicated GPU recommended for responsive vision inference), and packaged Windows GUI acceptance testing remains pending ahead of M4.
 </Callout>
 
-If you are testing preview vision features, pull the vision model with:
+Pull the vision model with:
 
 ```powershell
 ollama pull qwen3-vl:8b
@@ -65,14 +65,14 @@ Confirm that the models appear in your local Ollama registry:
 ollama list
 ```
 
-Verify that `qwen3.5:4b` (and `qwen3-vl:8b` if pulled for preview testing) appears in the `NAME` column.
+Verify that `qwen3.5:4b` (and `qwen3-vl:8b` if using vision features) appears in the `NAME` column.
 
 ## 7. Connecting & Configuring Models in N.O.V.A
 
 1. Start **Ollama** first (or confirm its icon is active in the Windows system tray).
-2. Launch **N.O.V.A**.
+2. Launch **N.O.V.A** and enable orchestration in application settings if using `MasterOrchestrator`.
 3. Open N.O.V.A's model configuration / Model Manager view and choose `qwen3.5:4b` for text interactions.
-4. Only select `qwen3-vl:8b` if you are explicitly testing preview vision workflows.
+4. Select `qwen3-vl:8b` when running vision workflows (`VisionAgent`).
 
 ## 8. What to Do When Ollama Is Not Running
 

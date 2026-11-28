@@ -278,17 +278,20 @@ export function DownloadCenter({ payload }: { payload: ReleasesPayload }) {
             <div className="flex items-start gap-2.5">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
               <div>
-                <p className="font-medium text-white">Download coming soon (Pre-release state)</p>
-                <p className="mt-1 text-slate-400">
-                  No release repository or manifest URL is currently configured. To enable live
-                  downloads without rebuilding the site, set{" "}
-                  <code className="text-sky-300">NEXT_PUBLIC_GITHUB_OWNER</code> and{" "}
-                  <code className="text-sky-300">NEXT_PUBLIC_GITHUB_REPO</code> (or{" "}
-                  <code className="text-sky-300">RELEASE_MANIFEST_URL</code>) in your deployment
-                  environment and publish a GitHub Release containing{" "}
-                  <code>{siteConfig.expectedArtifacts.installer}</code> and{" "}
-                  <code>{siteConfig.expectedArtifacts.portable}</code>.
-                </p>
+              <p className="font-medium text-white">
+                Download coming soon — scheduled for M4 release validation
+              </p>
+              <p className="mt-1 text-slate-400">
+                The M0–M3.5 orchestration backend is complete, while the M3.6 N.O.V.A frontend &amp;
+                onboarding and M4 Windows installer validation precede public binary distribution.
+                Once a release is published, configure{" "}
+                <code className="text-sky-300">NEXT_PUBLIC_GITHUB_OWNER</code> and{" "}
+                <code className="text-sky-300">NEXT_PUBLIC_GITHUB_REPO</code> (or{" "}
+                <code className="text-sky-300">RELEASE_MANIFEST_URL</code>) in your deployment
+                environment with a release containing{" "}
+                <code>{siteConfig.expectedArtifacts.installer}</code> and{" "}
+                <code>{siteConfig.expectedArtifacts.portable}</code>.
+              </p>
               </div>
             </div>
           </div>
@@ -376,7 +379,7 @@ export function DownloadCenter({ payload }: { payload: ReleasesPayload }) {
                 <div className="mt-1 text-sky-300">ollama pull qwen3.5:4b</div>
               </div>
               <div className="rounded-xl border border-slate-800 bg-[#080c14] p-3 font-mono text-xs">
-                <div className="text-amber-300/90"># Vision model (Preview / unverified)</div>
+                <div className="text-amber-300/90"># Vision model (CPU-heavy without dGPU)</div>
                 <div className="mt-1 text-amber-200">ollama pull qwen3-vl:8b</div>
               </div>
             </div>
@@ -424,8 +427,10 @@ export function DownloadCenter({ payload }: { payload: ReleasesPayload }) {
                 3
               </span>
               <span>
-                Install Ollama for Windows, pull <code>qwen3.5:4b</code>, and confirm it is running
-                before starting your first local conversation in N.O.V.A.
+                Install Ollama for Windows, pull <code>qwen3.5:4b</code> (and optionally{" "}
+                <code>qwen3-vl:8b</code>), and ensure orchestration is enabled in application
+                settings. Guided first-launch registration and Ollama onboarding are arriving in
+                M3.6.
               </span>
             </li>
           </ol>

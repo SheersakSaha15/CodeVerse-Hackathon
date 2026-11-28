@@ -1,20 +1,19 @@
 ---
 title: "Live Screen Viewing"
-description: "Preview documentation for M2.1 Live Screen Viewing on Windows."
+description: "How user-authorized screen viewing works with N.O.V.A's desktop perception and M3.6 UI transition."
 section: "user-guide"
 order: 12
-status: "preview"
-version: "Windows • M2.1 Preview"
+status: "implemented"
+version: "Windows • M2.1 / M3.6"
 ---
 
-<Callout type="preview" title="Preview Feature — Verification Pending (M2.1)">
-Live Screen Viewing implementation is complete, but **independent verification and manual acceptance are still pending**. Behavior, performance, and controls may change prior to final verification.
+<Callout type="info" title="M3.6 UI Transition & M4 GUI Acceptance Pending">
+Backend desktop capture and perception pipelines are part of the completed M0–M3.5 backend, while the updated N.O.V.A frontend, floating 3D widget (**M3.6**), and packaged Windows GUI acceptance (**M4**) are still ahead.
 </Callout>
 
-Live Screen Viewing (Milestone M2.1) extends N.O.V.A's perception layer with real-time screen viewing capabilities controlled by the user.
+Live Screen Viewing pairs user-authorized desktop capture with N.O.V.A's perception layer.
 
-## Current Status & Expectations
+## Key Principles
 
-- **Status:** Implemented, awaiting independent verification and manual acceptance.
-- **Control:** Designed around explicit user activation rather than unannounced background capture.
-- **Limitations:** Treat live screen viewing as experimental; do not rely on it for critical production workflows until the desktop team completes M2.1 verification.
+- **Explicit User Authorization:** Screen capture is initiated explicitly by the user rather than continuous silent background recording.
+- **In-Memory Processing:** Captured frames stay in volatile memory for OCR, UI Automation, and `VisionAgent` analysis rather than persisting as screenshot files on disk.

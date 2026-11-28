@@ -4,7 +4,7 @@ description: "Verified technology stack powering the N.O.V.A Windows desktop app
 section: "developer-documentation"
 order: 32
 status: "stable"
-version: "Windows"
+version: "Windows • M0–M3.5"
 ---
 
 ## Desktop Application Stack
@@ -12,13 +12,14 @@ version: "Windows"
 | Layer | Technology |
 | :--- | :--- |
 | Desktop Runtime | Electron |
-| UI Framework | React |
-| Language | TypeScript |
-| Local LLM Inference | Ollama (`qwen3.5:4b`, `qwen3-vl:8b` preview) |
+| Frontend | React, TypeScript, Vite |
+| Local Inference | Ollama (`qwen3.5:4b` text, `qwen3-vl:8b` vision) |
 | Speech Recognition | `faster-whisper` |
 | Speech Synthesis | Piper TTS |
 | Desktop Perception | Windows screen capture, Windows OCR, Windows UI Automation |
-| Windows Packaging | `electron-builder` (`N.O.V.A-Setup.exe`, `N.O.V.A-Portable.exe`) |
+| Orchestration (M3.5) | `MasterOrchestrator`, Validated Task Planning, Specialist Agents, `ResponseSynthesizer`, `ChatService` |
+| Integrations | MCP, web search, weather, Gmail |
+| Testing & Packaging | Vitest (407 tests / 36 files at M3.5), `electron-builder` (`N.O.V.A-Setup.exe`, `N.O.V.A-Portable.exe`) |
 
 ## Public Website & Documentation Stack
 

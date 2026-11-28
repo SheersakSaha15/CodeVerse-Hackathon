@@ -1,16 +1,17 @@
 ---
 title: "Known Issues"
-description: "Open verification items and known constraints in current N.O.V.A builds."
+description: "Open engineering items, deferred agents, and known constraints in N.O.V.A."
 section: "roadmap-and-releases"
-order: 47
+order: 50
 status: "stable"
-version: "Windows • M1–M2.2"
+version: "Windows • M3.5"
 ---
 
 ## Current Open Items
 
-1. **M2.1 Live Screen Viewing:** Awaiting independent verification and manual acceptance.
-2. **M2.2 Qwen3-VL 8B Vision Intelligence:** Awaiting security corrections, independent verification, and actual local-model runtime testing.
-3. **Hardware Benchmarks:** Official minimum RAM, VRAM, and CPU/GPU performance benchmarks have not yet been published; integrated GPUs are expected to offer slower inference than dedicated GPUs.
-4. **Ollama Dependency:** If Ollama is not running or `qwen3.5:4b` / `qwen3-vl:8b` is not pulled locally, inference requests fail until Ollama is started and the model is pulled.
-5. **External Integrations Scope:** Web search, weather, and Gmail integrations transmit relevant data externally when enabled and invoked.
+1. **`CodingAgent` Is Deferred:** `VisionAgent`, `DesktopContextAgent`, and `ResearchAgent` are active in M3.5 orchestration, while `CodingAgent` remains deferred.
+2. **`Qwen3-VL 8B` CPU Compute Cost:** Vision inference on CPU without a dedicated GPU can be slow or time out on complex multi-agent visual runs.
+3. **Packaged GUI Acceptance Pending:** Packaged Windows GUI acceptance testing and installer validation are scheduled under **M4**, following **M3.6** frontend integration.
+4. **Hardware Benchmarks:** Official minimum RAM, VRAM, and CPU/GPU performance benchmarks have not yet been published.
+5. **Ollama & Settings Prerequisites:** Orchestration must be enabled in settings, Ollama must be running locally, and `qwen3.5:4b` / `qwen3-vl:8b` must be pulled separately.
+6. **External Integrations Scope:** Web search, weather, Gmail, and external MCP integrations transmit relevant data externally when configured and invoked.

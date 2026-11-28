@@ -1,22 +1,16 @@
 ---
 title: "Understanding the N.O.V.A Interface"
-description: "Overview of the N.O.V.A Electron desktop workspace, conversation controls, and perception status."
+description: "Overview of the N.O.V.A Electron workspace and the upcoming M3.6 frontend, 3D widget, and onboarding experience."
 section: "user-guide"
 order: 8
 status: "implemented"
-version: "Windows • M1–M2.2"
+version: "Windows • M3.5 / M3.6"
 ---
 
-N.O.V.A's desktop interface is built with **Electron**, **React**, and **TypeScript**, separating the user-facing workspace (renderer) from privileged OS perception and model-routing operations (Electron main process).
+N.O.V.A's desktop interface is built with **Electron**, **React**, **TypeScript**, and **Vite**, connecting the user-facing chat workspace to the M3.5 orchestration backend.
 
-## Core Workspace Areas
+## Current Workspace & M3.6 Transition
 
-- **Conversation & Prompt Area:** Enter text prompts or trigger voice input, and view streamed responses from your active Ollama model.
-- **Model Selection & Status:** Inspect Ollama connectivity and switch between configured local models (`qwen3.5:4b`, or `qwen3-vl:8b` in preview).
-- **Voice Controls:** Activate local `faster-whisper` microphone transcription and Piper TTS spoken responses.
-- **Screen Perception & Preview Controls:** Trigger user-initiated desktop context capture or access experimental live screen viewing (M2.1 preview).
-- **Settings & Integrations:** Configure local preferences and manage optional external service integrations.
-
-<Callout type="info" title="What is not yet in the UI">
-Multi-agent orchestration dashboards (M3/M4), MCP tool registries (M5), persistent memory inspectors (M6), and autonomous computer-use controls (M7) are planned for future milestones and are not present in current builds.
-</Callout>
+- **Chat & Orchestration Workspace (M3.5):** Connected to `ChatService` so supported requests flow through `MasterOrchestrator`, sequential specialist agents, and `ResponseSynthesizer` with warnings, execution status, and conversation persistence.
+- **Model & Perception Controls:** Configure active Ollama models (`qwen3.5:4b`, `qwen3-vl:8b`), enable orchestration in settings, and trigger user-authorized screen captures.
+- **Upcoming M3.6 Frontend Refresh:** The dedicated N.O.V.A frontend, supplied 3D floating widget, full desktop rebranding, composer-level STT experience, first-launch registration, and guided Ollama onboarding are scheduled for **M3.6**.

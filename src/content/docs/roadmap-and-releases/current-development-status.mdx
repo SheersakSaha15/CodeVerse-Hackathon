@@ -1,23 +1,20 @@
 ---
 title: "Current Development Status"
-description: "Authoritative milestone status across M1 through M8 for the N.O.V.A Windows desktop assistant."
+description: "Authoritative milestone status across M0 through M7 for the N.O.V.A Windows desktop assistant."
 section: "roadmap-and-releases"
-order: 44
+order: 47
 status: "stable"
-version: "M1–M8"
+version: "M0–M7"
 ---
 
-This table reflects the verified milestone status of the N.O.V.A desktop application.
+This matrix reflects the current engineering status of N.O.V.A, distinguishing the completed **M0–M3.5** backend from upcoming **M3.6** frontend work and **M4+** release milestones.
 
-| Milestone | Title | Status | Notes |
+| Milestone | Title / Scope | Status | Notes |
 | :--- | :--- | :--- | :--- |
-| **M1** | Intelligence Abstraction and Model Manager | **Approved** | Local Ollama abstraction and model routing |
-| **M2** | Perception Foundation | **Implemented** | Active window awareness, Windows OCR, UI Automation, screen change detection |
-| **M2.1** | Live Screen Viewing | **Preview / Experimental** | Implementation completed; independent verification & manual acceptance pending |
-| **M2.2** | Qwen3-VL 8B Vision Intelligence | **Preview / Experimental** | Implementation completed; security corrections, independent verification & local-model runtime testing pending |
-| **M3** | Master Orchestrator | **Planned** | Not implemented |
-| **M4** | Specialist Agents | **Planned** | Not implemented |
-| **M5** | Tool System and MCP | **Planned** | Not implemented |
-| **M6** | Memory | **Planned** | Not implemented |
-| **M7** | Controlled Computer Use | **Planned** | Not implemented |
-| **M8** | Advanced Workflows | **Planned** | Not implemented |
+| **M0–M1** | Foundation, Intelligence Abstraction & `ModelManager` | **Completed** | Local Ollama abstraction (`qwen3.5:4b`) and model routing |
+| **M2–M2.2** | Desktop Perception & Vision Pipeline | **Completed (Backend)** | User-authorized capture, OCR, Windows UI Automation, `Qwen3-VL 8B` (CPU-expensive; packaged GUI acceptance pending) |
+| **M3–M3.5** | `MasterOrchestrator`, Specialist Agents, `ResponseSynthesizer` & `ChatService` | **Completed (Backend)** | Validated planning, `VisionAgent`, `DesktopContextAgent`, `ResearchAgent`, persistence, cancellation (**407 tests / 36 files** via Vitest; `CodingAgent` deferred) |
+| **M3.6** | N.O.V.A Frontend, 3D Widget & Onboarding | **Next / In Progress** | New N.O.V.A UI, supplied 3D model, floating widget, desktop rebranding, composer-level STT, first-launch registration, Ollama onboarding |
+| **M4** | Installer Validation & Public Website Distribution | **Planned** | Packaged GUI acceptance, `N.O.V.A-Setup.exe` / `N.O.V.A-Portable.exe` release publishing |
+| **M5** | Advanced Voice Evaluation | **Planned** | End-to-end voice interaction evaluation and tuning |
+| **M6–M7** | Contextual Memory & Controlled Computer Use | **Planned** | Persistent contextual memory and permission-gated computer use |
