@@ -51,9 +51,9 @@ export const siteConfig: SiteConfig = {
   supportUrl: normalizeOptional(process.env.NEXT_PUBLIC_SUPPORT_URL),
   supportEmail: normalizeOptional(process.env.NEXT_PUBLIC_SUPPORT_EMAIL),
   expectedArtifacts: {
-    installer: "N.O.V.A-Setup.exe",
-    portable: "N.O.V.A-Portable.exe",
-    unpackagedRef: "release/win-unpacked/N.O.V.A.exe",
+    installer: "NOVA-Setup.exe",
+    portable: "NOVA-Portable.exe",
+    unpackagedRef: "release/win-unpacked/NOVA.exe",
   },
   models: {
     defaultText: "qwen3.5:4b",

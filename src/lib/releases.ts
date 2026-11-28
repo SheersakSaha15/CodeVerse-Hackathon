@@ -76,10 +76,16 @@ interface ManifestReleaseRaw {
 
 function classifyAssetKind(name: string): ReleaseAssetInfo["kind"] {
   const lower = name.toLowerCase();
-  if (lower === siteConfig.expectedArtifacts.installer.toLowerCase()) {
+  if (
+    lower === siteConfig.expectedArtifacts.installer.toLowerCase() ||
+    lower === "n.o.v.a-setup.exe"
+  ) {
     return "installer";
   }
-  if (lower === siteConfig.expectedArtifacts.portable.toLowerCase()) {
+  if (
+    lower === siteConfig.expectedArtifacts.portable.toLowerCase() ||
+    lower === "n.o.v.a-portable.exe"
+  ) {
     return "portable";
   }
   if (lower.endsWith(".sha256") || lower.includes("checksum") || lower.includes("sha256")) {

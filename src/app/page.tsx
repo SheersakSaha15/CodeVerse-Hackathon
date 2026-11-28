@@ -124,7 +124,7 @@ const ROADMAP_ITEMS: Array<{
     status: "planned",
     statusLabel: "Planned",
     description:
-      "Packaged Windows GUI acceptance testing, installer verification (N.O.V.A-Setup.exe & N.O.V.A-Portable.exe), and public website release distribution.",
+      "Packaged Windows GUI acceptance testing, installer verification (NOVA-Setup.exe & NOVA-Portable.exe), and public website release distribution.",
   },
   {
     milestone: "M5",

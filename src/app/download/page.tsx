@@ -7,7 +7,7 @@ import { DownloadCenter } from "@/components/DownloadCenter";
 export const metadata: Metadata = {
   title: "Download N.O.V.A for Windows",
   description:
-    "Download verified Windows builds of N.O.V.A (N.O.V.A-Setup.exe and N.O.V.A-Portable.exe), inspect release metadata and SHA-256 checksums, and set up local Ollama models.",
+    "Download verified Windows builds of N.O.V.A (NOVA-Setup.exe and NOVA-Portable.exe), inspect release metadata and SHA-256 checksums, and set up local Ollama models.",
 };
 
 export const revalidate = 300;
@@ -26,7 +26,7 @@ export default async function DownloadPage() {
         </h1>
         <p className="mt-3 text-base leading-relaxed text-slate-400">
           Official Windows builds are packaged with electron-builder as{" "}
-          <code>N.O.V.A-Setup.exe</code> and <code>N.O.V.A-Portable.exe</code> and published through
+          <code>NOVA-Setup.exe</code> and <code>NOVA-Portable.exe</code> and published through
           configurable release hosting. Need setup help? See the{" "}
           <Link
             href="/docs/getting-started/installation"

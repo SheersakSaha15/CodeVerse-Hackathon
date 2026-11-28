@@ -221,7 +221,7 @@ export function DownloadCenter({ payload }: { payload: ReleasesPayload }) {
                   {payload.source === "github" ? "GitHub Releases" : "configured release manifest"}.
                 </>
               ) : (
-                "N.O.V.A binaries (N.O.V.A-Setup.exe and N.O.V.A-Portable.exe) are built via electron-builder and distributed through external release hosting—not bundled inside the website repository."
+                "N.O.V.A binaries (NOVA-Setup.exe and NOVA-Portable.exe) are built via electron-builder and distributed through external release hosting—not bundled inside the website repository."
               )}
             </p>
           </div>
@@ -292,6 +292,38 @@ export function DownloadCenter({ payload }: { payload: ReleasesPayload }) {
                 <code>{siteConfig.expectedArtifacts.installer}</code> and{" "}
                 <code>{siteConfig.expectedArtifacts.portable}</code>.
               </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {payload.state === "no-releases" && (
+          <div className="mt-5 rounded-xl border border-slate-800 bg-[#080c14] p-4 text-xs leading-relaxed text-slate-300">
+            <div className="flex items-start gap-2.5">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+              <div>
+                <p className="font-medium text-white">
+                  Connected to GitHub Releases — awaiting first published build
+                </p>
+                <p className="mt-1 text-slate-400">
+                  Release hosting is wired to{" "}
+                  {payload.repositoryUrl ? (
+                    <a
+                      href={`${payload.repositoryUrl}/releases`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sky-300 underline decoration-sky-400/40 underline-offset-4 hover:text-sky-200"
+                    >
+                      {payload.repositoryUrl}/releases
+                    </a>
+                  ) : (
+                    "the configured repository"
+                  )}
+                  , which currently has no published releases. Publish a release containing{" "}
+                  <code>{siteConfig.expectedArtifacts.installer}</code>,{" "}
+                  <code>{siteConfig.expectedArtifacts.portable}</code>, and{" "}
+                  <code>NOVA-checksums.sha256</code> to activate direct downloads automatically.
+                </p>
               </div>
             </div>
           </div>
@@ -369,7 +401,7 @@ export function DownloadCenter({ payload }: { payload: ReleasesPayload }) {
               Local AI models are installed separately via Ollama
             </h2>
             <p>
-              Neither <code>N.O.V.A-Setup.exe</code> nor <code>N.O.V.A-Portable.exe</code> bundles AI
+              Neither <code>NOVA-Setup.exe</code> nor <code>NOVA-Portable.exe</code> bundles AI
               model weights. After installing N.O.V.A, install Ollama on Windows and pull the
               configured models:
             </p>
@@ -408,8 +440,8 @@ export function DownloadCenter({ payload }: { payload: ReleasesPayload }) {
                 1
               </span>
               <span>
-                Download <strong className="text-white">N.O.V.A-Setup.exe</strong> (for standard
-                installation) or <strong className="text-white">N.O.V.A-Portable.exe</strong> once a
+                Download <strong className="text-white">NOVA-Setup.exe</strong> (for standard
+                installation) or <strong className="text-white">NOVA-Portable.exe</strong> once a
                 verified release is published.
               </span>
             </li>
@@ -419,7 +451,7 @@ export function DownloadCenter({ payload }: { payload: ReleasesPayload }) {
               </span>
               <span>
                 Verify the file&apos;s SHA-256 checksum in PowerShell with{" "}
-                <code>Get-FileHash .\N.O.V.A-Setup.exe -Algorithm SHA256</code> when published.
+                <code>Get-FileHash .\NOVA-Setup.exe -Algorithm SHA256</code> when published.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
