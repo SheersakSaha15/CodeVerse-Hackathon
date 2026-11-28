@@ -1,0 +1,20 @@
+---
+title: "IPC Security"
+description: "Security boundaries between Electron renderer and main processes and pending M2.2 security reviews."
+section: "developer-documentation"
+order: 36
+status: "implemented"
+version: "Windows • Electron"
+---
+
+Inter-Process Communication (IPC) bridges N.O.V.A's React renderer UI with privileged operations in the Electron main process.
+
+## Core Security Principles
+
+- Expose only explicit, scoped capabilities across IPC boundaries rather than raw OS or shell primitives.
+- Keep user-initiated screen capture frames in memory rather than writing unencrypted screenshot dumps to disk.
+- Gate future tool execution (M5) and controlled computer use (M7) behind explicit user permissions.
+
+<Callout type="warning" title="M2.2 Security Corrections Pending">
+While Milestone M2.2 (`qwen3-vl:8b` vision intelligence) implementation is complete, **security corrections, independent verification, and actual local-model runtime testing remain pending** prior to full approval.
+</Callout>

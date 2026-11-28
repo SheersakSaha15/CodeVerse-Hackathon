@@ -1,0 +1,17 @@
+---
+title: "Data Storage"
+description: "What data is stored locally on Windows and what is not yet implemented."
+section: "privacy-and-security"
+order: 18
+status: "stable"
+version: "Windows"
+---
+
+## Local Storage Boundaries
+
+- **Application State & Configuration:** Stored locally on your Windows system by the Electron application.
+- **Model Weights:** Downloaded and stored locally by **Ollama** in its own model storage directory outside the N.O.V.A installer.
+- **Screenshots:** Designed to stay in volatile memory during perception tasks rather than being persisted as screenshot files on disk.
+- **Long-Term Memory (M6):** Planned for a future milestone and **not** currently implemented.
+
+N.O.V.A does not claim end-to-end encryption for local storage or external service payloads.

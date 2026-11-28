@@ -1,0 +1,24 @@
+---
+title: "Voice Interaction"
+description: "Using local speech recognition (faster-whisper) and local text-to-speech (Piper TTS) in N.O.V.A."
+section: "user-guide"
+order: 10
+status: "implemented"
+version: "Windows • faster-whisper + Piper TTS"
+---
+
+N.O.V.A includes a local voice runtime architecture so you can speak to the assistant and hear responses without relying on cloud speech APIs.
+
+## Voice Components
+
+- **Speech Recognition (STT):** `faster-whisper` transcribes your microphone audio locally on Windows.
+- **Speech Synthesis (TTS):** **Piper TTS** converts N.O.V.A's text replies into spoken audio locally.
+
+## Using Voice in N.O.V.A
+
+1. Confirm your Windows microphone is connected and microphone permissions are granted in Windows Settings.
+2. Ensure the voice runtime is initialized without errors.
+3. Trigger voice input in N.O.V.A, speak your prompt, and wait for transcription before the prompt is routed to Ollama.
+4. Enable TTS playback if you want N.O.V.A to speak responses aloud via Piper TTS.
+
+If microphone capture or audio playback fails, see [Voice runtime errors](/docs/troubleshooting/voice-runtime-errors).

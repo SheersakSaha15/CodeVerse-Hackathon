@@ -1,0 +1,31 @@
+---
+title: "Technology Stack"
+description: "Verified technology stack powering the N.O.V.A Windows desktop application and public website."
+section: "developer-documentation"
+order: 32
+status: "stable"
+version: "Windows"
+---
+
+## Desktop Application Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Desktop Runtime | Electron |
+| UI Framework | React |
+| Language | TypeScript |
+| Local LLM Inference | Ollama (`qwen3.5:4b`, `qwen3-vl:8b` preview) |
+| Speech Recognition | `faster-whisper` |
+| Speech Synthesis | Piper TTS |
+| Desktop Perception | Windows screen capture, Windows OCR, Windows UI Automation |
+| Windows Packaging | `electron-builder` (`N.O.V.A-Setup.exe`, `N.O.V.A-Portable.exe`) |
+
+## Public Website & Documentation Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Web Framework | Next.js (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Documentation | MDX (`next-mdx-remote`, `remark-gfm`, `rehype-slug`) |
+| Release Distribution | Configurable GitHub Releases API / release manifest |

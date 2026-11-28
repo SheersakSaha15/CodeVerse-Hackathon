@@ -1,0 +1,17 @@
+---
+title: "Screen Capture and Privacy"
+description: "How user-initiated screen capture works and why captures stay in memory rather than being persisted as screenshot files."
+section: "privacy-and-security"
+order: 17
+status: "implemented"
+version: "Windows • M2"
+---
+
+Screen perception is sensitive by nature. N.O.V.A's screen capture pipeline is designed around two core principles:
+
+1. **User-Initiated Capture:** Capture occurs when the user triggers perception or live-viewing actions rather than unannounced silent recording.
+2. **In-Memory Processing:** Captured screen frames are designed to remain in memory for Windows OCR, UI Automation, and vision analysis rather than being saved to disk as persistent screenshot image files.
+
+<Callout type="preview" title="Pending Independent Verification">
+While M2 perception is implemented, **M2.1 Live Screen Viewing** and **M2.2 Qwen3-VL 8B Vision Intelligence** are awaiting independent verification and security corrections before final sign-off.
+</Callout>

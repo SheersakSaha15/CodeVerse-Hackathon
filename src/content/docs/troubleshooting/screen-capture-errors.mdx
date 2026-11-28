@@ -1,0 +1,14 @@
+---
+title: "Screen Capture Errors"
+description: "Troubleshooting Windows screen capture, OCR, and UI Automation perception issues."
+section: "troubleshooting"
+order: 28
+status: "implemented"
+version: "Windows • M2 / M2.1"
+---
+
+If desktop perception (M2) or live screen viewing (M2.1 preview) fails to capture window context:
+
+1. **Confirm Target Window State:** Minimized or protected system windows may restrict Windows OCR or UI Automation inspection.
+2. **Focus the Intended Window:** Active window awareness reads the currently focused desktop window when capture is initiated.
+3. **Preview Caveat:** Remember that **M2.1 Live Screen Viewing** is still awaiting independent verification and manual acceptance.

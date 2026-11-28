@@ -1,0 +1,19 @@
+---
+title: "Security Architecture"
+description: "Electron process separation, IPC security boundaries, and current M2.2 security verification status."
+section: "privacy-and-security"
+order: 19
+status: "implemented"
+version: "Windows • Electron"
+---
+
+N.O.V.A follows standard Electron desktop security boundaries by separating the **Renderer process** (React/TypeScript UI) from the **Main process** (Node.js / Windows native perception and Ollama orchestration).
+
+## Architectural Principles
+
+- Privileged OS access (Windows screen capture, OCR, UI Automation) is mediated through the Electron main process rather than exposed directly to arbitrary renderer code.
+- IPC channels bridge the renderer UI and main-process services.
+
+<Callout type="warning" title="M2.2 Security Corrections Pending">
+Milestone **M2.2 (Qwen3-VL 8B Vision Intelligence)** has completed initial implementation, but **security corrections, independent verification, and actual local-model runtime testing are still pending**.
+</Callout>

@@ -1,0 +1,17 @@
+---
+title: "ModelManager"
+description: "How ModelManager coordinates Ollama model discovery, routing, and active model selection."
+section: "developer-documentation"
+order: 38
+status: "approved"
+version: "Windows • M1"
+---
+
+`ModelManager` is part of **Milestone M1 (Approved)** and manages N.O.V.A's runtime relationship with local **Ollama** models.
+
+## Responsibilities
+
+- Queries local Ollama model availability (`qwen3.5:4b` default text, `qwen3-vl:8b` vision preview).
+- Tracks the active model selection configured by the user.
+- Routes text and visual inference requests through the Intelligence Abstraction without coupling UI state to raw Ollama endpoint payloads.
+- Surfaces connection or missing-model states when Ollama is stopped or a required tag has not been pulled yet.

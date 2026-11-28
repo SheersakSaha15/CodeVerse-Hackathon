@@ -1,0 +1,23 @@
+---
+title: "Vision Model Unavailable"
+description: "Why qwen3-vl:8b vision analysis may be unavailable or fail in preview builds."
+section: "troubleshooting"
+order: 29
+status: "preview"
+version: "Windows • M2.2 Preview"
+---
+
+<Callout type="preview" title="M2.2 Vision Intelligence Status">
+`qwen3-vl:8b` integration is in **preview**. Security corrections, independent verification, and actual local-model runtime testing are still pending.
+</Callout>
+
+## Checklist
+
+1. Verify Ollama is running (`ollama list`).
+2. Confirm `qwen3-vl:8b` is pulled:
+
+```powershell
+ollama pull qwen3-vl:8b
+```
+
+3. Check system RAM/VRAM availability — an 8B vision-language model requires substantially more memory than `qwen3.5:4b`, and integrated GPUs may run slowly or hit memory limits.

@@ -1,0 +1,39 @@
+---
+title: "Introduction to N.O.V.A"
+description: "Overview of N.O.V.A, a local-first AI desktop assistant for Windows built with Electron, React, TypeScript, and Ollama."
+section: "getting-started"
+order: 1
+status: "stable"
+version: "Windows • M1–M2.2"
+---
+
+N.O.V.A (**Neural Orchestration and Virtual Assistant**) is a personal, local-first AI desktop assistant for **Windows**. Its long-term mission is to evolve into an intelligent desktop agent capable of understanding natural-language instructions, perceiving desktop context, coordinating specialized agents, and completing multi-step tasks with explicit user permission.
+
+## What N.O.V.A is built on today
+
+The current Windows desktop application combines:
+
+- **Desktop shell & UI:** Electron, React, and TypeScript
+- **Local LLM inference:** Ollama (`qwen3.5:4b` default text model; `qwen3-vl:8b` vision preview)
+- **Local voice runtime:** `faster-whisper` for speech recognition and Piper TTS for speech synthesis
+- **Desktop perception:** Windows screen capture, Windows OCR, and Windows UI Automation
+
+## Current Milestone Reality
+
+| Milestone | Scope | Current Status |
+| :--- | :--- | :--- |
+| **M1** | Intelligence Abstraction & Model Manager | **Approved** |
+| **M2** | Perception Foundation | **Implemented** |
+| **M2.1** | Live Screen Viewing | **Preview** — implementation complete; independent verification & manual acceptance pending |
+| **M2.2** | Qwen3-VL 8B Vision Intelligence | **Preview** — implementation complete; security corrections, verification & runtime testing pending |
+| **M3–M8** | Orchestrator, Agents, Tools/MCP, Memory, Computer Use, Workflows | **Planned** — not implemented |
+
+<Callout type="info" title="Models are managed separately via Ollama">
+N.O.V.A's Windows installer (`N.O.V.A-Setup.exe`) and portable build (`N.O.V.A-Portable.exe`) do not bundle AI model weights. You install Ollama and pull models separately on your machine.
+</Callout>
+
+## Next Steps
+
+- [What N.O.V.A does](/docs/getting-started/what-nova-does)
+- [Installation](/docs/getting-started/installation)
+- [Installing local models](/docs/getting-started/installing-local-models)

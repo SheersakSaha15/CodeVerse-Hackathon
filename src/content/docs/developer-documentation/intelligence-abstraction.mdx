@@ -1,0 +1,19 @@
+---
+title: "Intelligence Abstraction"
+description: "Milestone M1 Intelligence Abstraction decoupling UI interactions from local model backends."
+section: "developer-documentation"
+order: 37
+status: "approved"
+version: "Windows • M1"
+---
+
+**Milestone M1 (Intelligence Abstraction and Model Manager)** is approved and establishes the contract between N.O.V.A's user-facing flows and underlying model providers.
+
+## Purpose
+
+Instead of hardcoding direct HTTP calls to a single model inside React components, the Intelligence Abstraction:
+
+1. Normalizes prompt and context payloads from text, voice, and perception layers.
+2. Delegates provider resolution and model selection to `ModelManager`.
+3. Routes execution to local **Ollama** models (`qwen3.5:4b`, and preview `qwen3-vl:8b`).
+4. Prepares a clean boundary for upcoming **M3 Master Orchestrator** and **M4 Specialist Agents** milestones.

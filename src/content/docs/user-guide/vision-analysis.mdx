@@ -1,0 +1,41 @@
+---
+title: "Vision Analysis"
+description: "Preview documentation for M2.2 Qwen3-VL 8B multimodal screenshot and screen analysis."
+section: "user-guide"
+order: 13
+status: "preview"
+version: "Windows • M2.2 Preview"
+---
+
+<Callout type="preview" title="Preview Feature — Security & Runtime Verification Pending (M2.2)">
+Qwen3-VL 8B Vision Intelligence implementation is complete, but **security corrections, independent verification, and actual local-model runtime testing are still pending**.
+</Callout>
+
+Vision Analysis (Milestone M2.2) pairs N.O.V.A's desktop capture pipeline with the `qwen3-vl:8b` multimodal model served locally through Ollama.
+
+## Visual Processing Flow
+
+```text
+Desktop Capture
+    ↓
+Perception Engine
+    ↓
+OCR / UI Automation
+    ↓
+Vision Model (qwen3-vl:8b via Ollama)
+    ↓
+N.O.V.A Response
+```
+
+## Prerequisites for Testing Preview Vision
+
+1. Install Ollama on Windows and verify it is running.
+2. Pull the vision model separately:
+
+```powershell
+ollama pull qwen3-vl:8b
+```
+
+3. Verify your system has sufficient RAM/VRAM to load an 8B multimodal model. Expect substantially slower inference on integrated GPUs compared to dedicated GPUs.
+
+If `qwen3-vl:8b` fails to respond, check [Vision model unavailable](/docs/troubleshooting/vision-model-unavailable).

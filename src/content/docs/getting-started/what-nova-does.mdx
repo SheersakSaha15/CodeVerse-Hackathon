@@ -1,0 +1,37 @@
+---
+title: "What N.O.V.A Does"
+description: "An accurate summary of N.O.V.A's currently implemented capabilities versus preview and planned features."
+section: "getting-started"
+order: 2
+status: "implemented"
+version: "Windows • M1–M2.2"
+---
+
+N.O.V.A is designed to bridge local language models with Windows desktop context so you can converse via text or voice while keeping core inference on your own hardware.
+
+## Currently Implemented Capabilities
+
+### 1. Local AI Conversations (M1 — Approved)
+- Connects to a local **Ollama** instance through N.O.V.A's Intelligence Abstraction and `ModelManager`.
+- Supports model selection, routing, and local text conversations (default model: `qwen3.5:4b`).
+
+### 2. Local Voice Interaction (Implemented)
+- **Speech-to-text:** Transcribes spoken input locally using `faster-whisper`.
+- **Text-to-speech:** Synthesizes spoken responses locally using Piper TTS.
+
+### 3. Desktop Perception Foundation (M2 — Implemented)
+- **Active window awareness:** Identifies the active Windows application context.
+- **Windows OCR:** Extracts visible text on screen using Windows OCR capabilities.
+- **UI Automation context:** Inspects structured UI elements exposed by Windows UI Automation.
+- **Screen change detection:** Detects visual changes across user-initiated captures.
+
+## Experimental / Preview Capabilities
+
+<Callout type="preview" title="Pending Verification (M2.1 and M2.2)">
+- **Live Screen Viewing (M2.1):** Implemented, pending independent verification and manual acceptance.
+- **Vision Intelligence with `qwen3-vl:8b` (M2.2):** Implemented, pending security corrections, independent verification, and actual local-model runtime testing.
+</Callout>
+
+## Planned Future Capabilities (Not Yet Available)
+
+Autonomous multi-step task execution, specialist agent coordination, MCP tool execution, persistent contextual memory, and controlled computer use belong to **M3 through M8** and are **not** available in current builds.

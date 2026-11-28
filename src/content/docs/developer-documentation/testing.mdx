@@ -1,0 +1,27 @@
+---
+title: "Testing"
+description: "Verification approach across N.O.V.A milestones, including pending independent verification for M2.1 and M2.2."
+section: "developer-documentation"
+order: 41
+status: "implemented"
+version: "Windows"
+---
+
+N.O.V.A distinguishes explicitly between **implementation completion**, **runtime testing**, and **independent verification / manual acceptance**.
+
+## Current Milestone Verification Matrix
+
+- **M1 (Intelligence Abstraction & ModelManager):** Approved.
+- **M2 (Perception Foundation):** Implemented.
+- **M2.1 (Live Screen Viewing):** Implementation completed; independent verification and manual acceptance pending.
+- **M2.2 (Qwen3-VL 8B Vision Intelligence):** Implementation completed; security corrections, independent verification, and actual local-model runtime testing pending.
+
+## Website QA Checks
+
+For this public website repository, run:
+
+```powershell
+npm run typecheck
+npm run lint
+npm run build
+```

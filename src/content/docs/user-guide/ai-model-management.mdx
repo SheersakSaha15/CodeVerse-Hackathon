@@ -1,0 +1,23 @@
+---
+title: "AI Model Management"
+description: "How N.O.V.A's ModelManager discovers, selects, and routes requests to local Ollama models."
+section: "user-guide"
+order: 9
+status: "approved"
+version: "Windows • M1"
+---
+
+AI model management in N.O.V.A is governed by **Milestone M1 (Intelligence Abstraction and Model Manager)**, which is approved and active in current builds.
+
+## Configured Model Roles
+
+| Role | Ollama Model Tag | Status |
+| :--- | :--- | :--- |
+| Default Text Model | `qwen3.5:4b` | Active via local Ollama |
+| Vision Model | `qwen3-vl:8b` | **Preview** (M2.2 — runtime testing & security verification pending) |
+
+## Managing Models
+
+1. Install or remove models directly via Ollama (`ollama pull <model>`, `ollama rm <model>`, `ollama list`).
+2. N.O.V.A queries your local Ollama runtime to list available models and route conversation requests through the Intelligence Abstraction layer.
+3. Switching from `qwen3.5:4b` to a larger model like `qwen3-vl:8b` increases RAM/VRAM consumption and may introduce a cold-load delay while Ollama swaps weights into memory.

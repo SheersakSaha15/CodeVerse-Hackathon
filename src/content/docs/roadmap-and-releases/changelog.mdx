@@ -1,0 +1,15 @@
+---
+title: "Changelog"
+description: "Release changelog guidance and how published GitHub Releases appear in the Download Center."
+section: "roadmap-and-releases"
+order: 46
+status: "stable"
+version: "Releases"
+---
+
+Public release notes and binary download links (`N.O.V.A-Setup.exe`, `N.O.V.A-Portable.exe`) are served dynamically on the [Download Center](/download) from the configured GitHub Releases repository or release manifest.
+
+## Current Release Status
+
+- **Public Release Feed:** Driven by environment configuration (`NEXT_PUBLIC_GITHUB_OWNER` + `NEXT_PUBLIC_GITHUB_REPO` or `RELEASE_MANIFEST_URL`).
+- **Pre-release State:** Until a verified release tag is published on the configured host, the Download Center displays a *Pre-release / Download coming soon* notice without fabricating version numbers, release dates, or file sizes.
