@@ -219,8 +219,17 @@ export default function HomePage() {
           </div>
 
           {/* Product Preview */}
-          <div className="mx-auto mt-14 max-w-6xl">
+          <div className="mx-auto mt-14 max-w-6xl space-y-4">
             <ProductPreview />
+            <div className="flex justify-center">
+              <Link
+                href="/gallery"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/75 px-4 py-2 text-xs font-medium text-sky-300 transition-colors hover:border-sky-500/40 hover:bg-slate-800 hover:text-sky-200 sm:text-sm"
+              >
+                <span>See 8 real captures of the running N.O.V.A desktop app in the Product Gallery</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

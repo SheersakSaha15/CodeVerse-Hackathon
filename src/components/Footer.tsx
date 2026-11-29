@@ -44,6 +44,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/gallery" className="text-slate-400 transition-colors hover:text-white">
+                  Product Gallery
+                </Link>
+              </li>
+              <li>
                 <Link href="/download" className="text-slate-400 transition-colors hover:text-white">
                   Download for Windows
                 </Link>

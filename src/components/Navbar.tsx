@@ -9,6 +9,7 @@ import {
   Compass,
   Download,
   Hash,
+  Images,
   Menu,
   ShieldCheck,
   X,
@@ -122,6 +123,18 @@ export function Navbar() {
             >
               <Compass className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
               <span>Getting Started</span>
+            </Link>
+
+            <Link
+              href="/gallery"
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                isRouteActive("/gallery")
+                  ? "border-sky-500/50 bg-sky-500/15 text-sky-200"
+                  : "border-slate-800 bg-slate-900/50 text-slate-200 hover:border-slate-700 hover:bg-slate-800/80 hover:text-white"
+              }`}
+            >
+              <Images className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+              <span>Gallery</span>
             </Link>
 
             <Link
@@ -239,6 +252,19 @@ export function Navbar() {
                 >
                   <Compass className="h-4 w-4 text-sky-400" aria-hidden="true" />
                   <span>Getting Started</span>
+                </Link>
+
+                <Link
+                  href="/gallery"
+                  onClick={() => setMobileOpen(false)}
+                  className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors ${
+                    isRouteActive("/gallery")
+                      ? "border-sky-500/50 bg-sky-500/15 text-sky-200"
+                      : "border-slate-800 bg-slate-900/50 text-slate-200 hover:bg-slate-800"
+                  }`}
+                >
+                  <Images className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                  <span>Product Gallery</span>
                 </Link>
 
                 <Link
